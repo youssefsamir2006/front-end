@@ -1,0 +1,19 @@
+<div class="real-estate-list-container">
+  <h1>Real Estate Listings</h1>
+  <app-price-filter (filterChange)="onFilterChange($event)"></app-price-filter>
+  <div class="properties-grid" *ngIf="properties.length > 0; else noProperties">
+    <div class="property-card" *ngFor="let prop of properties">
+      <img [src]="prop.imageUrl" [alt]="prop.title">
+      <div class="property-details">
+        <h3>{{ prop.title }}</h3>
+        <p class="location">{{ prop.location }}</p>
+        <p class="price">${{ prop.price | number }}</p>
+        <p class="specs">{{ prop.bedrooms }} bds | {{ prop.bathrooms }} ba</p>
+        <p>{{ prop.description }}</p>
+      </div>
+    </div>
+  </div>
+  <ng-template #noProperties>
+    <p>No properties available at the moment. Please check back later.</p>
+  </ng-template>
+</div>

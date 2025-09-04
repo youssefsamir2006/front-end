@@ -1,0 +1,80 @@
+.cars-list-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.cars-list-container h1 {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 40px;
+}
+
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.car-card {
+  background-color: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  overflow: hidden; /* Ensures the image corners are rounded */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.car-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 12px rgba(0,0,0,0.1);
+}
+
+.car-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover; /* Ensures images are not distorted */
+}
+
+.car-details {
+  padding: 20px;
+}
+
+.car-details h3 {
+  margin-top: 0;
+  font-size: 22px;
+  color: #333;
+}
+
+.car-details .price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ff6600; /* Theme color */
+  margin: 10px 0;
+}
+
+.car-details p {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.delete-btn {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  background-color: #dc3545; /* A shade of red for deletion */
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+.delete-btn:hover {
+  background-color: #c82333; /* Darker red on hover */
+}

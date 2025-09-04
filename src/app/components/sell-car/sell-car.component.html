@@ -1,0 +1,57 @@
+<div class="sell-car-container">
+  <div class="sell-car-form">
+    <h2>Sell Your Car</h2>
+    <p>Fill out the form below to get a quote for your vehicle.</p>
+    <form [formGroup]="sellCarForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" formControlName="name" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="number">Phone Number</label>
+        <input type="tel" id="number" formControlName="number" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="carModel">Car Model</label>
+        <input type="text" id="carModel" formControlName="carModel" class="form-control" placeholder="e.g., Camry">
+      </div>
+
+      <div class="form-group">
+        <label for="make">Make</label>
+        <input type="text" id="make" formControlName="make" class="form-control" placeholder="e.g., Toyota">
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" formControlName="description" class="form-control" rows="4"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="productionYear">Production Year</label>
+        <input type="number" id="productionYear" formControlName="productionYear" class="form-control" placeholder="e.g., 2021">
+      </div>
+
+      <div class="form-group">
+        <label for="price">Asking Price ($)</label>
+        <input type="number" id="price" formControlName="price" class="form-control" placeholder="e.g., 15000">
+      </div>
+
+      <div class="form-group">
+        <label for="carPicture">Car Picture</label>
+        <input type="file" id="carPicture" (change)="onFileChange($event)" class="form-control">
+      </div>
+
+      <div *ngIf="successMessage" class="alert alert-success">
+        {{ successMessage }}
+      </div>
+      <div *ngIf="errorMessage" class="alert alert-danger">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" [disabled]="sellCarForm.invalid || !selectedFile" class="btn btn-primary">Submit for Quote</button>
+    </form>
+  </div>
+</div>

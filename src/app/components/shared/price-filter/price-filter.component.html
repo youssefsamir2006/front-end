@@ -1,0 +1,20 @@
+<div class="price-filter">
+  <h4>Filter by Price</h4>
+  <div class="filter-inputs">
+    <input
+      type="number"
+      placeholder="Min Price"
+      [(ngModel)]="minPrice"
+      class="filter-input">
+    <span class="separator">-</span>
+    <input
+      type="number"
+      placeholder="Max Price"
+      [(ngModel)]="maxPrice"
+      class="filter-input">
+  </div>
+  <div class="filter-actions">
+    <button (click)="applyFilter()" class="btn btn-primary">Apply</button>
+    <button (click)="clearFilter()" class="btn btn-secondary">Clear</button>
+  </div>
+</div>
